@@ -46,6 +46,8 @@ export default function AboutMe({
             alt="Kieran Pritchard"
             className="h-full w-full object-cover"
             loading="eager"
+            width={450}
+            height={562}
           />
         </motion.div>
 

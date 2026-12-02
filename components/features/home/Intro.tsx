@@ -97,7 +97,7 @@ export default function Intro({
               <motion.p>
                 <strong className="text-foreground">T Level</strong>
                 <br />
-                Year 1 - BPC
+                Year 2 - BPC
               </motion.p>
               <motion.p>
                 <strong>20</strong>
@@ -117,6 +117,8 @@ export default function Intro({
           >
             <div className="relative aspect-square w-full max-w-100 sm:max-w-125">
               <Image
+                width={500}
+                height={500}
                 src="/images/profile/kieran-pritchard.jpg"
                 alt="Kieran Pritchard"
                 className="h-full w-full rounded-full object-cover ring-8 ring-muted/20 transition-all duration-500 hover:ring-primary/20"
