@@ -3,6 +3,7 @@
 import { motion } from "framer-motion"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
+import remarkBreaks from "remark-breaks"
 import Image from "next/image"
 import Link from "next/link"
 import {
@@ -38,6 +39,20 @@ const FadeUpObserver = ({ children }: { children: React.ReactNode }) => {
   )
 }
 
+const FadeUpInlineObserver = ({ children }: { children: React.ReactNode }) => {
+  return (
+    <motion.span
+      className="block"
+      variants={markdownItemVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, margin: "-100px 0px" }}
+    >
+      {children}
+    </motion.span>
+  )
+}
+
 /**
  * ProjectMarkdown Component
  * 
@@ -52,7 +67,7 @@ export function ProjectMarkdown({ content }: Readonly<{ content: string }>) {
     <article className="min-w-0">
       {/* Markdown Parser: Overrides default HTML tags with custom styled React components */}
       <ReactMarkdown
-        remarkPlugins={[remarkGfm]}
+        remarkPlugins={[remarkGfm, remarkBreaks]}
         components={{
           // Typography: All headers and paragraphs wrapped in FadeUpObserver for scroll animations
           h1: ({ children, ...props }) => (
@@ -83,6 +98,12 @@ export function ProjectMarkdown({ content }: Readonly<{ content: string }>) {
               </p>
             </FadeUpObserver>
           ),
+          br: () => (
+            <>
+              <br />
+              <span aria-hidden="true" className="block h-1" />
+            </>
+          ),
           // Blockquote styling with colored accent border and italic text
           blockquote: ({ children, ...props }) => (
             <FadeUpObserver>
@@ -111,7 +132,7 @@ export function ProjectMarkdown({ content }: Readonly<{ content: string }>) {
             if (src.startsWith("/")) {
               // Optimized local images using next/image
               return (
-                <FadeUpObserver>
+                <FadeUpInlineObserver>
                   <span className="my-10 block overflow-hidden rounded-xl border bg-muted/20 shadow-xl shadow-primary/5">
                     <Image
                       src={src}
@@ -123,20 +144,22 @@ export function ProjectMarkdown({ content }: Readonly<{ content: string }>) {
                       priority={false} // Allow lazy loading for content images
                     />
                   </span>
-                </FadeUpObserver>
+                </FadeUpInlineObserver>
               )
             }
 
-            // Standard img tag for external resources
+            // External URLs bypass Next.js optimization because their hosts are unrestricted.
             return (
-              <FadeUpObserver>
-                <img
+              <FadeUpInlineObserver>
+                <Image
                   src={src}
                   alt={alt ?? ""}
-                  className="my-10 w-full rounded-xl border bg-muted/20 object-cover shadow-xl shadow-primary/5"
-                  loading="lazy"
+                  width={1200}
+                  height={675}
+                  unoptimized
+                  className="my-10 h-auto w-full rounded-xl border bg-muted/20 object-cover shadow-xl shadow-primary/5"
                 />
-              </FadeUpObserver>
+              </FadeUpInlineObserver>
             )
           },
           // Table sub-components for consistent UI/Table styling
@@ -149,6 +172,20 @@ export function ProjectMarkdown({ content }: Readonly<{ content: string }>) {
           a: ({ href, children, ...props }) => {
             const external = href?.startsWith("http")
             const baseClass = "font-medium text-primary underline-offset-4 hover:underline transition-colors"
+            if (href?.endsWith(".mp4")) {
+              return (
+                <FadeUpInlineObserver>
+                  <video
+                    src={href}
+                    controls
+                    preload="metadata"
+                    className="my-10 w-full rounded-xl border bg-muted/20 shadow-xl shadow-primary/5"
+                  >
+                    Your browser does not support the video element.
+                  </video>
+                </FadeUpInlineObserver>
+              )
+            }
             if (href && external) {
               return <a href={href} className={baseClass} target="_blank" rel="noreferrer noopener" {...props}>{children}</a>
             }
