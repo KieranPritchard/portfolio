@@ -89,7 +89,9 @@ metadata to the beginning for streaming, and skips files that are already
 web-optimized. It replaces the specified file, so keep an original copy if you
 need one. Install [FFmpeg](https://ffmpeg.org/) first (`brew install ffmpeg` on
 macOS). Link to the resulting file from project Markdown using its public URL,
-for example `/projects/<project-slug>/<video>.mp4`.
+for example `/projects/<project-slug>/<video>.mp4`. Keep the optimized MP4 in
+regular Git rather than Git LFS; Vercel currently serves LFS pointer files
+instead of the video content for this project.
 
 ---
 

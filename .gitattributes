@@ -1,1 +1,1 @@
-public/projects/hack-the-halls-2026/hack-the-halls.mp4 filter=lfs diff=lfs merge=lfs -text
+public/projects/hack-the-halls-2026/hack-the-halls.mp4 -filter -diff -merge -text
