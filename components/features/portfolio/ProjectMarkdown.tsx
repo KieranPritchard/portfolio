@@ -172,18 +172,32 @@ export function ProjectMarkdown({ content }: Readonly<{ content: string }>) {
           a: ({ href, children, ...props }) => {
             const external = href?.startsWith("http")
             const baseClass = "font-medium text-primary underline-offset-4 hover:underline transition-colors"
-            if (href?.endsWith(".mp4")) {
+            const mediaPath = href?.split(/[?#]/, 1)[0]?.toLowerCase()
+            if (mediaPath?.endsWith(".mp4")) {
               return (
                 <FadeUpInlineObserver>
                   <video
                     src={href}
                     controls
+                    playsInline
                     preload="metadata"
                     className="my-10 w-full rounded-xl border bg-muted/20 shadow-xl shadow-primary/5"
                   >
                     Your browser does not support the video element.
                   </video>
                 </FadeUpInlineObserver>
+              )
+            }
+            if (mediaPath?.endsWith(".pdf")) {
+              return (
+                <a
+                  href={href}
+                  className={baseClass}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  {children}
+                </a>
               )
             }
             if (href && external) {

@@ -75,6 +75,22 @@ Open [localhost:3000](http://localhost:3000) in your browser.
 npm run build
 ```
 
+## Adding Project Videos
+
+Save MP4 files under `public/projects/<project-slug>/`, then optimize them before
+committing:
+
+```bash
+npm run optimize:video -- public/projects/<project-slug>/<video>.mp4
+```
+
+The command converts videos to browser-friendly H.264/AAC MP4, moves the MP4
+metadata to the beginning for streaming, and skips files that are already
+web-optimized. It replaces the specified file, so keep an original copy if you
+need one. Install [FFmpeg](https://ffmpeg.org/) first (`brew install ffmpeg` on
+macOS). Link to the resulting file from project Markdown using its public URL,
+for example `/projects/<project-slug>/<video>.mp4`.
+
 ---
 
 ## Contact
